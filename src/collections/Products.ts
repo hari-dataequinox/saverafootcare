@@ -48,6 +48,8 @@ export const Products: CollectionConfig = {
       required: true,
       defaultValue: "catalog",
       options: [...PRODUCT_STATUSES],
+      // Postgres + drafts reserves enum_*_status for Payload _status.
+      enumName: "enum_products_catalog_status",
       admin: { position: "sidebar" },
     },
     { name: "shortDescription", type: "textarea" },
