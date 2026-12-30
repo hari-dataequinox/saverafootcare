@@ -10,10 +10,12 @@ export function FilterDrawer({
   query,
   basePath,
   count,
+  onQueryChange,
 }: {
   query: CatalogQuery;
   basePath: string;
   count: number;
+  onQueryChange?: (query: CatalogQuery) => void;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -48,7 +50,12 @@ export function FilterDrawer({
               <X className="h-5 w-5" />
             </button>
           </div>
-          <FilterForm query={query} basePath={basePath} onClose={() => setOpen(false)} />
+          <FilterForm
+            query={query}
+            basePath={basePath}
+            onClose={() => setOpen(false)}
+            onQueryChange={onQueryChange}
+          />
         </div>
       </div>
     </>

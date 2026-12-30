@@ -12,17 +12,21 @@ export function FilterForm({
   query,
   basePath,
   onClose,
+  onQueryChange,
 }: {
   query: CatalogQuery;
   basePath: string;
   onClose?: () => void;
+  onQueryChange?: (query: CatalogQuery) => void;
 }) {
   const router = useRouter();
 
   function apply(next: CatalogQuery) {
-    const qs = serializeCatalogParams({ ...next, page: 1 });
+    const resolved = { ...next, page: 1 };
+    const qs = serializeCatalogParams(resolved);
     track("filter_apply", next as Record<string, unknown>);
-    router.push(qs ? `${basePath}?${qs}` : basePath);
+    if (onQueryChange) onQueryChange(resolved);
+    else router.push(qs ? `${basePath}?${qs}` : basePath);
     onClose?.();
   }
 
@@ -84,7 +88,8 @@ export function FilterForm({
         className="w-full"
         onClick={() => {
           track("filter_clear");
-          router.push(basePath);
+          if (onQueryChange) onQueryChange({ audience: query.audience, sort: query.sort, page: 1 });
+          else router.push(basePath);
           onClose?.();
         }}
       >
@@ -97,9 +102,11 @@ export function FilterForm({
 export function SortControl({
   query,
   basePath,
+  onQueryChange,
 }: {
   query: CatalogQuery;
   basePath: string;
+  onQueryChange?: (query: CatalogQuery) => void;
 }) {
   const router = useRouter();
   return (
@@ -111,8 +118,12 @@ export function SortControl({
         onChange={(e) => {
           const sort = e.target.value as CatalogQuery["sort"];
           track("sort_change", { sort });
-          const qs = serializeCatalogParams({ ...query, sort, page: 1 });
-          router.push(qs ? `${basePath}?${qs}` : basePath);
+          const next = { ...query, sort, page: 1 };
+          if (onQueryChange) onQueryChange(next);
+          else {
+            const qs = serializeCatalogParams(next);
+            router.push(qs ? `${basePath}?${qs}` : basePath);
+          }
         }}
       >
         {SORT_OPTIONS.map((o) => (

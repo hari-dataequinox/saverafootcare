@@ -50,3 +50,49 @@ describe("catalog filters", () => {
     expect(where.and).toBeTruthy();
   });
 });
+
+describe("client catalog query", () => {
+  const products = [
+    {
+      id: "1",
+      slug: "trail-sandal",
+      name: "Trail Sandal",
+      sku: "SV-M-TS-01",
+      audience: "men",
+      productType: "sandals",
+      displayPrice: 1499,
+      currency: "INR",
+      colors: [{ name: "navy", hex: "#001" }],
+      sizes: ["8"],
+      useCases: ["outdoor"],
+      collections: ["monsoon"],
+      isFeatured: true,
+      createdAt: "2026-01-02",
+    },
+    {
+      id: "2",
+      slug: "comfort-slide",
+      name: "Comfort Slide",
+      sku: "SV-W-CS-01",
+      audience: "women",
+      productType: "slides",
+      displayPrice: 899,
+      currency: "INR",
+      colors: [{ name: "blush", hex: "#f00" }],
+      sizes: ["6"],
+      useCases: ["daily-wear"],
+      collections: ["summer"],
+      isFeatured: false,
+      createdAt: "2026-01-03",
+    },
+  ];
+
+  it("filters and paginates locally", async () => {
+    const { queryCatalogProducts } = await import("./filters");
+    const result = queryCatalogProducts(products, { audience: "women", sort: "featured" }, 12);
+    expect(result.totalDocs).toBe(1);
+    expect(result.docs[0]?.name).toBe("Comfort Slide");
+    const priced = queryCatalogProducts(products, { sort: "price-asc" }, 12);
+    expect(priced.docs.map((product) => product.name)).toEqual(["Comfort Slide", "Trail Sandal"]);
+  });
+});

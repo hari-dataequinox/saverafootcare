@@ -1,6 +1,6 @@
 import { CatalogPage } from "@/components/catalog/CatalogPage";
-import { getProducts } from "@/lib/payload/queries";
-import { parseCatalogParams, hasFacetedQuery } from "@/lib/catalog/filters";
+import { parseCatalogParams, hasFacetedQuery, queryCatalogProducts } from "@/lib/catalog/filters";
+import { loadCatalogExperience } from "@/lib/catalog/loadCatalog";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl } from "@/lib/utils";
@@ -29,7 +29,9 @@ export default async function CollectionsPage({
 }) {
   const sp = await searchParams;
   const query = parseCatalogParams(sp);
-  const result = await getProducts(query);
+  const catalog = await loadCatalogExperience();
+  const result = queryCatalogProducts(catalog.products, query, 12);
+  const view = catalog.views[0];
   const site = getSiteUrl();
   return (
     <>
@@ -42,18 +44,19 @@ export default async function CollectionsPage({
         }}
       />
       <CatalogPage
-        title="All collections"
-        description="Footwear for the way life actually moves — sandals, slides, loafers and more."
-        image={result.docs[0]?.primaryImage}
+        title={view.title}
+        description={view.description}
+        image={view.image || result.docs[0]?.primaryImage}
         basePath="/collections"
         query={query}
         result={result}
-        tabs={[
-          { label: "All", href: "/collections", active: true },
-          { label: "Men", href: "/men" },
-          { label: "Women", href: "/women" },
-          { label: "Kids", href: "/kids" },
-        ]}
+        catalogProducts={catalog.products}
+        catalogViews={catalog.views}
+        tabs={catalog.views.map((item) => ({
+          label: item.label,
+          href: item.path,
+          active: item.path === "/collections",
+        }))}
       />
     </>
   );

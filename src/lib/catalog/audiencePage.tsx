@@ -1,7 +1,6 @@
 import { CatalogPage } from "@/components/catalog/CatalogPage";
-import { getCategoryBySlug, getProducts } from "@/lib/payload/queries";
-import { parseCatalogParams, hasFacetedQuery } from "@/lib/catalog/filters";
-import { toCatalogHeroAsset } from "@/lib/payload/mappers";
+import { parseCatalogParams, hasFacetedQuery, queryCatalogProducts } from "@/lib/catalog/filters";
+import { loadCatalogExperience } from "@/lib/catalog/loadCatalog";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl } from "@/lib/utils";
@@ -48,11 +47,10 @@ export function makeAudiencePage(audience: Audience) {
   }: {
     searchParams: Promise<Record<string, string | string[] | undefined>>;
   }) {
-    const query = parseCatalogParams(await searchParams);
-    const [result, category] = await Promise.all([
-      getProducts({ ...query, audience }),
-      getCategoryBySlug(audience),
-    ]);
+    const query = { ...parseCatalogParams(await searchParams), audience };
+    const catalog = await loadCatalogExperience();
+    const result = queryCatalogProducts(catalog.products, query, 12);
+    const view = catalog.views.find((item) => item.path === `/${audience}`);
     const site = getSiteUrl();
     return (
       <>
@@ -65,18 +63,19 @@ export function makeAudiencePage(audience: Audience) {
           }}
         />
         <CatalogPage
-          title={copy[audience].title}
-          description={copy[audience].description}
-          image={toCatalogHeroAsset(category) || result.docs[0]?.primaryImage}
+          title={view?.title || copy[audience].title}
+          description={view?.description || copy[audience].description}
+          image={view?.image || result.docs[0]?.primaryImage}
           basePath={`/${audience}`}
-          query={{ ...query, audience }}
+          query={query}
           result={result}
-          tabs={[
-            { label: "All", href: "/collections" },
-            { label: "Men", href: "/men", active: audience === "men" },
-            { label: "Women", href: "/women", active: audience === "women" },
-            { label: "Kids", href: "/kids", active: audience === "kids" },
-          ]}
+          catalogProducts={catalog.products}
+          catalogViews={catalog.views}
+          tabs={catalog.views.map((item) => ({
+            label: item.label,
+            href: item.path,
+            active: item.path === `/${audience}`,
+          }))}
         />
       </>
     );

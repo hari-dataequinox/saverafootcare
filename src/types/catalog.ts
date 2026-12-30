@@ -22,6 +22,11 @@ export type ProductCard = {
   primaryImage?: MediaAsset;
   shortDescription?: string;
   sizes?: string[];
+  useCases?: string[];
+  collections?: string[];
+  tags?: string[];
+  isFeatured?: boolean;
+  createdAt?: string;
 };
 
 export type ProductDetail = ProductCard & {

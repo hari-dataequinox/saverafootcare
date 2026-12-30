@@ -178,26 +178,42 @@ export const getCategories = cache(async (): Promise<CategoryTile[]> => {
   });
 });
 
+const readCategoryBySlug = unstable_cache(
+  async (slug: string) => {
+    const payload = await getPayloadClient();
+    const res = await payload.find({
+      collection: "categories",
+      where: { slug: { equals: slug }, isActive: { equals: true } },
+      depth: 1,
+      limit: 1,
+    });
+    return res.docs[0] ?? null;
+  },
+  ["payload-category-by-slug"],
+  { tags: ["categories"], revalidate: PUBLIC_REVALIDATE }
+);
+
+const readCollectionBySlug = unstable_cache(
+  async (slug: string) => {
+    const payload = await getPayloadClient();
+    const res = await payload.find({
+      collection: "collections",
+      where: { slug: { equals: slug }, isActive: { equals: true } },
+      depth: 1,
+      limit: 1,
+    });
+    return res.docs[0] ?? null;
+  },
+  ["payload-collection-by-slug"],
+  { tags: ["collections"], revalidate: PUBLIC_REVALIDATE }
+);
+
 export const getCategoryBySlug = cache(async (slug: string) => {
-  const payload = await getPayloadClient();
-  const res = await payload.find({
-    collection: "categories",
-    where: { slug: { equals: slug }, isActive: { equals: true } },
-    depth: 1,
-    limit: 1,
-  });
-  return res.docs[0] ?? null;
+  return readCategoryBySlug(slug);
 });
 
 export const getCollectionBySlug = cache(async (slug: string) => {
-  const payload = await getPayloadClient();
-  const res = await payload.find({
-    collection: "collections",
-    where: { slug: { equals: slug }, isActive: { equals: true } },
-    depth: 1,
-    limit: 1,
-  });
-  return res.docs[0] ?? null;
+  return readCollectionBySlug(slug);
 });
 
 export async function getCollections() {
@@ -211,7 +227,7 @@ export async function getCollections() {
   });
 }
 
-export async function getProducts(
+async function fetchProducts(
   query: CatalogQuery = {},
   limit = 12
 ): Promise<Paginated<ProductCard>> {
@@ -232,6 +248,40 @@ export async function getProducts(
     hasNextPage: res.hasNextPage,
   };
 }
+
+const readProducts = unstable_cache(
+  async (key: string) => {
+    const { query, limit } = JSON.parse(key) as { query: CatalogQuery; limit: number };
+    return fetchProducts(query, limit);
+  },
+  ["payload-products-v2"],
+  { tags: ["products"], revalidate: PUBLIC_REVALIDATE }
+);
+
+const readCatalogProducts = unstable_cache(
+  async () => {
+    const result = await fetchProducts({ sort: "featured", page: 1 }, 100);
+    return result.docs;
+  },
+  ["payload-catalog-products-v2"],
+  { tags: ["products"], revalidate: PUBLIC_REVALIDATE }
+);
+
+export const getProducts = cache(async (
+  query: CatalogQuery = {},
+  limit = 12
+): Promise<Paginated<ProductCard>> => {
+  if (await draft()) return fetchProducts(query, limit);
+  return readProducts(JSON.stringify({ query, limit }));
+});
+
+export const getCatalogProducts = cache(async (): Promise<ProductCard[]> => {
+  if (await draft()) {
+    const result = await fetchProducts({ sort: "featured", page: 1 }, 100);
+    return result.docs;
+  }
+  return readCatalogProducts();
+});
 
 export async function getProductBySlug(slug: string): Promise<ProductDetail | null> {
   const payload = await getPayloadClient();

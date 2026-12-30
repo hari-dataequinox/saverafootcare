@@ -111,9 +111,20 @@ type ProductDoc = {
   materials?: string | null;
   careInstructions?: string | null;
   useCases?: string[] | null;
+  tags?: string[] | null;
+  isFeatured?: boolean | null;
+  createdAt?: string | null;
   commerce?: { ctaMode?: string | null } | null;
   status?: string | null;
 };
+
+function relSlugs(value: unknown): string[] {
+  if (!Array.isArray(value)) {
+    const slug = relSlug(value);
+    return slug ? [slug] : [];
+  }
+  return value.map(relSlug).filter((slug): slug is string => Boolean(slug));
+}
 
 export function toProductCard(doc: ProductDoc) {
   return {
@@ -131,6 +142,11 @@ export function toProductCard(doc: ProductDoc) {
     primaryImage: toMediaAsset(doc.primaryImage, "card"),
     shortDescription: doc.shortDescription || undefined,
     sizes: (doc.sizes ?? []).map((s) => s.label).filter((s): s is string => Boolean(s)),
+    useCases: doc.useCases ?? [],
+    collections: relSlugs(doc.collections),
+    tags: doc.tags ?? [],
+    isFeatured: Boolean(doc.isFeatured),
+    createdAt: doc.createdAt || undefined,
   };
 }
 
