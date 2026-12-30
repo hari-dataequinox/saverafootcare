@@ -27,6 +27,7 @@ export default async function SearchPage({
     <CatalogPage
       title={query.q ? `Results for “${query.q}”` : "Search"}
       description="Find pairs by name, SKU, type or audience."
+      image={result.docs[0]?.primaryImage}
       basePath="/search"
       query={query}
       result={result}

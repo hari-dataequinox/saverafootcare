@@ -178,7 +178,7 @@ export const getCategories = cache(async (): Promise<CategoryTile[]> => {
   });
 });
 
-export async function getCategoryBySlug(slug: string) {
+export const getCategoryBySlug = cache(async (slug: string) => {
   const payload = await getPayloadClient();
   const res = await payload.find({
     collection: "categories",
@@ -187,9 +187,9 @@ export async function getCategoryBySlug(slug: string) {
     limit: 1,
   });
   return res.docs[0] ?? null;
-}
+});
 
-export async function getCollectionBySlug(slug: string) {
+export const getCollectionBySlug = cache(async (slug: string) => {
   const payload = await getPayloadClient();
   const res = await payload.find({
     collection: "collections",
@@ -198,7 +198,7 @@ export async function getCollectionBySlug(slug: string) {
     limit: 1,
   });
   return res.docs[0] ?? null;
-}
+});
 
 export async function getCollections() {
   const payload = await getPayloadClient();

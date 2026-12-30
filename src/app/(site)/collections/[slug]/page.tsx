@@ -3,7 +3,7 @@ import { CatalogPage } from "@/components/catalog/CatalogPage";
 import { getCollectionBySlug, getCategoryBySlug, getProducts } from "@/lib/payload/queries";
 import { parseCatalogParams, hasFacetedQuery } from "@/lib/catalog/filters";
 import { buildMetadata } from "@/lib/seo";
-import { toMediaAsset } from "@/lib/payload/mappers";
+import { toCatalogHeroAsset } from "@/lib/payload/mappers";
 
 export const revalidate = 60;
 
@@ -54,7 +54,7 @@ export default async function CollectionSlugPage({
         ("headline" in doc ? doc.headline : undefined) ||
         undefined
       }
-      image={toMediaAsset(doc.heroImage, "hero")}
+      image={toCatalogHeroAsset(doc) || result.docs[0]?.primaryImage}
       basePath={`/collections/${slug}`}
       query={query}
       result={result}

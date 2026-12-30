@@ -620,6 +620,7 @@ async function run() {
         subtitle: c.subtitle,
         theme: c.theme,
         cardImage: mediaIds[c.sku],
+        heroImage: mediaIds[c.sku],
         isActive: true,
         sortOrder: i,
       } as never,
@@ -635,6 +636,7 @@ async function run() {
       eyebrow: "SEASON 01",
       headline: "Made for changing skies.",
       description: "Secure fits, confident grip and easy-care materials.",
+      heroImage: mediaIds["SV-M-TS-01"],
       isActive: true,
     },
   });

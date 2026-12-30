@@ -49,6 +49,19 @@ export function toMediaAsset(doc: MaybeMedia, size?: MediaSizeName): MediaAsset 
   };
 }
 
+export function toCatalogHeroAsset(doc?: {
+  heroImage?: MaybeMedia;
+  cardImage?: MaybeMedia;
+  primaryImage?: MaybeMedia;
+} | null): MediaAsset | undefined {
+  if (!doc) return undefined;
+  return (
+    toMediaAsset(doc.heroImage, "hero") ||
+    toMediaAsset(doc.cardImage, "hero") ||
+    toMediaAsset(doc.primaryImage, "hero")
+  );
+}
+
 export function relSlug(doc: unknown): string | undefined {
   if (doc && typeof doc === "object" && "slug" in doc) {
     return String((doc as { slug?: string }).slug);

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { CatalogPage } from "@/components/catalog/CatalogPage";
-import { getProducts } from "@/lib/payload/queries";
+import { getCategoryBySlug, getProducts } from "@/lib/payload/queries";
 import { hasFacetedQuery, parseCatalogParams } from "@/lib/catalog/filters";
+import { toCatalogHeroAsset } from "@/lib/payload/mappers";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl } from "@/lib/utils";
@@ -54,7 +55,10 @@ export async function AudienceCatalog({
   description?: string;
 }) {
   const query = parseCatalogParams({ ...searchParams, audience: audience || (searchParams.audience as string) });
-  const result = await getProducts(query, 12);
+  const [result, category] = await Promise.all([
+    getProducts(query, 12),
+    audience ? getCategoryBySlug(audience) : Promise.resolve(null),
+  ]);
   const site = getSiteUrl();
   return (
     <>
@@ -79,6 +83,7 @@ export async function AudienceCatalog({
       <CatalogPage
         title={title}
         description={description}
+        image={toCatalogHeroAsset(category) || result.docs[0]?.primaryImage}
         basePath={basePath}
         query={query}
         result={result}

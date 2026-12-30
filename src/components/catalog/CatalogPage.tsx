@@ -37,10 +37,15 @@ export function CatalogPage({
             <p className="m-0 max-w-[600px] leading-relaxed text-[#697078]">{description}</p>
           ) : null}
         </div>
-        <div className="relative grid min-h-[250px] place-items-center">
+        <div className="relative grid min-h-[250px] place-items-center max-md:h-[250px]">
           <div className="absolute aspect-square w-[58%] rounded-full bg-[#ffd9c5]" />
-          <div className="relative h-[85%] w-[75%]">
-            <CMSImage asset={image} className="h-full w-full object-contain drop-shadow-[0_24px_22px_rgba(0,0,0,0.15)]" sizes="40vw" />
+          <div className="relative h-[85%] w-[75%] max-md:h-[210px] max-md:w-[70%]">
+            <CMSImage
+              asset={image}
+              className="h-full w-full object-contain drop-shadow-[0_24px_22px_rgba(0,0,0,0.15)]"
+              sizes="(max-width: 768px) 70vw, 40vw"
+              priority
+            />
           </div>
         </div>
       </div>

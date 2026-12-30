@@ -44,6 +44,7 @@ export default async function CollectionsPage({
       <CatalogPage
         title="All collections"
         description="Footwear for the way life actually moves — sandals, slides, loafers and more."
+        image={result.docs[0]?.primaryImage}
         basePath="/collections"
         query={query}
         result={result}

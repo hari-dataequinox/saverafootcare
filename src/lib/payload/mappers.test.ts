@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mediaUrl, toMediaAsset } from "./mappers";
+import { mediaUrl, toCatalogHeroAsset, toMediaAsset } from "./mappers";
 
 const media = {
   url: "/api/media/file/SV-M-TS-3.png",
@@ -57,5 +57,17 @@ describe("toMediaAsset", () => {
   it("returns the original asset when no size is requested", () => {
     expect(mediaUrl(media)).toBe("/media/SV-M-TS-3.png");
     expect(toMediaAsset(media)?.width).toBe(1200);
+  });
+});
+
+describe("toCatalogHeroAsset", () => {
+  it("prefers heroImage, then cardImage, then primaryImage", () => {
+    expect(toCatalogHeroAsset({ heroImage: media, cardImage: media })?.url).toBe(
+      "/media/SV-M-TS-3-1200x1500.webp"
+    );
+    expect(toCatalogHeroAsset({ cardImage: media })?.url).toBe(
+      "/media/SV-M-TS-3-1200x1500.webp"
+    );
+    expect(toCatalogHeroAsset({ primaryImage: media })?.alt).toBe("Trail Sandal");
   });
 });

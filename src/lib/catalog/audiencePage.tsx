@@ -1,6 +1,7 @@
 import { CatalogPage } from "@/components/catalog/CatalogPage";
-import { getProducts } from "@/lib/payload/queries";
+import { getCategoryBySlug, getProducts } from "@/lib/payload/queries";
 import { parseCatalogParams, hasFacetedQuery } from "@/lib/catalog/filters";
+import { toCatalogHeroAsset } from "@/lib/payload/mappers";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl } from "@/lib/utils";
@@ -48,7 +49,10 @@ export function makeAudiencePage(audience: Audience) {
     searchParams: Promise<Record<string, string | string[] | undefined>>;
   }) {
     const query = parseCatalogParams(await searchParams);
-    const result = await getProducts({ ...query, audience });
+    const [result, category] = await Promise.all([
+      getProducts({ ...query, audience }),
+      getCategoryBySlug(audience),
+    ]);
     const site = getSiteUrl();
     return (
       <>
@@ -63,6 +67,7 @@ export function makeAudiencePage(audience: Audience) {
         <CatalogPage
           title={copy[audience].title}
           description={copy[audience].description}
+          image={toCatalogHeroAsset(category) || result.docs[0]?.primaryImage}
           basePath={`/${audience}`}
           query={{ ...query, audience }}
           result={result}
