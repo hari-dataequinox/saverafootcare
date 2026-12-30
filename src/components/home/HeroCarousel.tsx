@@ -40,7 +40,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   return (
     <div className="shell--hero mx-auto">
       <section
-        className="hero-slide-bg relative grid min-h-[620px] overflow-hidden rounded-[34px] max-md:min-h-[780px] max-md:grid-cols-1 max-md:grid-rows-[auto_310px] md:h-[min(710px,calc(100vh-100px))] md:grid-cols-[1.02fr_0.98fr]"
+        className="hero-slide-bg relative grid min-h-[620px] overflow-hidden rounded-[34px] max-md:min-h-0 max-md:grid-cols-1 max-md:grid-rows-[auto_auto_auto] md:h-[min(710px,calc(100vh-100px))] md:grid-cols-[1.02fr_0.98fr]"
         style={{ background: palette.background }}
       >
         <div
@@ -53,7 +53,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           direction={direction}
           variant="content"
           reduced={reduced}
-          className="relative z-2 flex flex-col items-start justify-center py-14 pl-[72px] max-md:px-6 max-md:pt-12 lg:pl-[72px] max-lg:pl-[42px]"
+          className="relative z-2 flex flex-col items-start justify-center py-14 pl-[72px] max-md:px-5 max-md:pb-2 max-md:pt-8 lg:pl-[72px] max-lg:pl-[42px]"
         >
           {slide.eyebrow ? (
             <div className="flex items-center gap-3 text-[11px] font-bold tracking-[0.17em] text-[#7b828b]">
@@ -61,7 +61,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               {slide.eyebrow}
             </div>
           ) : null}
-          <h1 className="my-6 max-w-[820px] text-[clamp(44px,6vw,92px)] font-bold leading-[0.91] tracking-[-0.065em]">
+          <h1 className="my-6 max-w-[820px] text-[clamp(44px,6vw,92px)] font-bold leading-[0.91] tracking-[-0.065em] max-md:my-4 max-md:text-[clamp(34px,10vw,44px)]">
             {slide.headline}
           </h1>
           {slide.supportingText ? (
@@ -69,33 +69,33 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               {slide.supportingText}
             </p>
           ) : null}
-          <div className="mt-[30px] flex flex-wrap gap-3">
+          <div className="mt-[30px] flex flex-wrap gap-3 max-md:mt-5 max-md:gap-2">
             {slide.ctaLabel ? (
               <Link
                 href={slide.ctaUrl || "/collections"}
                 onClick={() => track("hero_cta_click", { label: slide.ctaLabel })}
               >
-                <Button size="lg">
+                <Button size="lg" className="max-md:h-10 max-md:px-4 max-md:text-xs">
                   {slide.ctaLabel} <b>→</b>
                 </Button>
               </Link>
             ) : null}
             {slide.secondaryCtaLabel ? (
               <Link href={slide.secondaryCtaUrl || "/our-story"}>
-                <Button variant="ghost" size="lg">
+                <Button variant="ghost" size="lg" className="max-md:h-10 max-md:px-4 max-md:text-xs">
                   {slide.secondaryCtaLabel}
                 </Button>
               </Link>
             ) : null}
           </div>
           {slide.stats.length > 0 ? (
-            <div className="mt-14 grid w-[min(560px,100%)] grid-cols-3 border-t border-foreground/10 pt-[22px] max-md:mt-8">
+            <div className="mt-14 grid w-[min(560px,100%)] grid-cols-3 border-t border-foreground/10 pt-[22px] max-md:mt-6 max-md:pt-4">
               {slide.stats.map((s) => (
                 <div
                   key={s.label}
-                  className="flex flex-col border-r border-foreground/10 pr-[22px] mr-[22px] last:mr-0 last:border-0 last:pr-0 max-md:mr-2.5 max-md:pr-2.5"
+                  className="flex min-w-0 flex-col border-r border-foreground/10 pr-[22px] mr-[22px] last:mr-0 last:border-0 last:pr-0 max-md:mr-2 max-md:pr-2"
                 >
-                  <strong className="text-xl tracking-tight">{s.value}</strong>
+                  <strong className="text-xl tracking-tight max-md:text-base">{s.value}</strong>
                   <span className="mt-1 text-[10px] text-[#81868c]">{s.label}</span>
                 </div>
               ))}
@@ -103,13 +103,13 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           ) : null}
         </SlideTransition>
 
-        <div className="relative grid place-items-center">
+        <div className="relative grid place-items-center max-md:px-3 max-md:pb-1 max-md:pt-1">
           <div
-            className="absolute aspect-square w-[76%] rounded-full"
+            className="absolute aspect-square w-[76%] rounded-full max-md:w-[62%]"
             style={{ background: palette.productHalo }}
           />
           <div className="relative w-full">
-            <div className="relative mx-auto w-[88%] max-h-[520px] rotate-[-6deg] drop-shadow-[0_38px_30px_rgba(56,41,31,0.18)]">
+            <div className="relative mx-auto w-[88%] max-h-[520px] rotate-[-6deg] drop-shadow-[0_38px_30px_rgba(56,41,31,0.18)] max-md:w-[min(300px,82%)] max-md:rotate-0">
               {slides.map((item, slideIndex) => {
                 if (slideIndex !== 0 && slideIndex !== index && !prefetchRest) return null;
                 const visible = slideIndex === index;
@@ -125,8 +125,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                     asset={item.image}
                     className={
                       visible
-                        ? `max-h-[520px] w-full object-contain ${motion}`
-                        : "pointer-events-none absolute inset-0 max-h-[520px] w-full object-contain opacity-0"
+                        ? `max-h-[520px] w-full object-contain max-md:mx-auto max-md:h-[250px] max-md:w-auto max-md:max-w-full ${motion}`
+                        : "pointer-events-none absolute inset-0 max-h-[520px] w-full object-contain opacity-0 max-md:mx-auto max-md:h-[250px] max-md:w-auto max-md:max-w-full"
                     }
                     sizes="(max-width: 760px) 90vw, 45vw"
                     priority={slideIndex === 0}
@@ -161,7 +161,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         </div>
 
         {slides.length > 1 ? (
-          <div className="absolute inset-x-0 bottom-7 z-3 flex items-center justify-between px-5 max-md:bottom-4 max-md:px-3.5 md:inset-x-auto md:right-9 md:justify-end md:gap-2.5 md:px-0">
+          <div className="absolute inset-x-0 bottom-7 z-3 flex items-center justify-between px-5 max-md:relative max-md:inset-auto max-md:bottom-auto max-md:px-5 max-md:pb-5 max-md:pt-2 md:inset-x-auto md:right-9 md:justify-end md:gap-2.5 md:px-0">
             <button
               type="button"
               className="grid h-10 w-10 place-items-center rounded-full bg-white shadow-[0_8px_20px_rgba(0,0,0,0.08)] transition hover:scale-105"
