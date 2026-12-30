@@ -8,13 +8,11 @@ import { cn } from "@/lib/utils";
 import type { ProductCard } from "@/types/catalog";
 
 export function TrendingSpotlight({
-  kicker,
   heading,
   subtitle,
   spotlight,
   products,
 }: {
-  kicker?: string;
   heading?: string;
   subtitle?: string;
   spotlight: ProductCard;
@@ -35,9 +33,8 @@ export function TrendingSpotlight({
     <section className="shell section">
       <div className="mb-8 flex items-end justify-between gap-4 max-md:flex-col max-md:items-start">
         <div className="max-w-[640px]">
-          {kicker ? <span className="kicker">{kicker}</span> : null}
           {heading ? (
-            <h2 className="my-3 text-[clamp(28px,4vw,48px)] font-bold leading-[0.98] tracking-tight">
+            <h2 className="mb-3 text-[clamp(28px,4vw,48px)] font-bold leading-[0.98] tracking-tight">
               {heading}
             </h2>
           ) : null}

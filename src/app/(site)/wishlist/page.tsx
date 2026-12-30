@@ -25,8 +25,7 @@ export default function WishlistPage() {
 
   return (
     <div className="shell pb-20 pt-10">
-      <span className="kicker">SAVED</span>
-      <h1 className="mt-3 mb-8 text-[clamp(36px,5vw,64px)] font-bold tracking-tight">Wishlist</h1>
+      <h1 className="mb-8 text-[clamp(36px,5vw,64px)] font-bold tracking-tight">Wishlist</h1>
       {ids.length === 0 ? (
         <EmptyState
           title="Nothing saved yet"

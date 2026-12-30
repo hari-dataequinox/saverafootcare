@@ -54,7 +54,6 @@ export function HomepageLayout({
             return (
               <CategoryGrid
                 key={key}
-                kicker={block.kicker as string}
                 heading={block.heading as string}
                 subtitle={block.subtitle as string}
                 viewAllUrl={block.viewAllUrl as string}
@@ -77,7 +76,6 @@ export function HomepageLayout({
             return (
               <FeaturedProducts
                 key={key}
-                kicker={block.kicker as string}
                 heading={block.heading as string}
                 subtitle={block.subtitle as string}
                 tabs={tabs}
@@ -96,7 +94,6 @@ export function HomepageLayout({
             return (
               <TrendingSpotlight
                 key={key}
-                kicker={block.kicker as string}
                 heading={block.heading as string}
                 subtitle={block.subtitle as string}
                 spotlight={spotlight}
@@ -117,7 +114,6 @@ export function HomepageLayout({
             return (
               <CraftHighlights
                 key={key}
-                kicker={block.kicker as string}
                 heading={block.heading as string}
                 subtitle={block.subtitle as string}
                 highlights={highlights}
@@ -132,7 +128,6 @@ export function HomepageLayout({
             return (
               <StyleCarousel
                 key={key}
-                kicker={block.kicker as string}
                 heading={block.heading as string}
                 subtitle={block.subtitle as string}
                 products={products}
@@ -151,7 +146,6 @@ export function HomepageLayout({
             return (
               <RetailPartners
                 key={key}
-                kicker={block.kicker as string}
                 heading={block.heading as string}
                 subtitle={block.subtitle as string}
                 body={block.body as string}
@@ -168,7 +162,6 @@ export function HomepageLayout({
             return (
               <BrandStory
                 key={key}
-                kicker={block.kicker as string}
                 heading={block.heading as string}
                 body={block.body as string}
                 image={toMediaAsset(block.image as never, "card")}
@@ -180,7 +173,6 @@ export function HomepageLayout({
             return (
               <SeasonalGrid
                 key={key}
-                kicker={block.kicker as string}
                 heading={block.heading as string}
                 subtitle={block.subtitle as string}
                 campaigns={liveCampaigns(block.campaigns)}

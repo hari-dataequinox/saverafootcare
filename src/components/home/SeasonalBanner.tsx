@@ -39,8 +39,7 @@ export function SeasonalBanner({ campaigns }: { campaigns: CampaignCard[] }) {
         reduced={reduced}
         className="relative flex flex-col items-start p-[54px] text-white max-md:p-[30px]"
       >
-        <span className="kicker kicker--light">{c.eyebrow || "SEASONAL UPDATE"}</span>
-        <h2 className="my-4 text-[54px] font-bold leading-[0.98] tracking-[-0.055em] max-md:text-[40px]">
+        <h2 className="mb-4 text-[54px] font-bold leading-[0.98] tracking-[-0.055em] max-md:text-[40px]">
           {c.headline || c.title}
         </h2>
         {c.body ? <p className="mb-[26px] leading-relaxed text-[#b8c1c8]">{c.body}</p> : null}

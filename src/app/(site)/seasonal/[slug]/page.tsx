@@ -41,8 +41,7 @@ export default async function SeasonalPage({ params }: { params: Promise<{ slug:
           />
         </div>
         <div className="flex flex-col justify-center p-14 max-md:p-8">
-          <span className="kicker kicker--light">{campaign.eyebrow || "SEASONAL"}</span>
-          <h1 className="my-4 text-[54px] font-bold leading-[0.95] tracking-tight max-md:text-4xl">
+          <h1 className="mb-4 text-[54px] font-bold leading-[0.95] tracking-tight max-md:text-4xl">
             {campaign.headline || campaign.title}
           </h1>
           {campaign.body ? <p className="mb-6 text-[#b8c1c8]">{campaign.body}</p> : null}

@@ -68,8 +68,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <ProductSpecs product={product} />
       {related.length > 0 ? (
         <section className="mt-16">
-          <span className="kicker">You may also like</span>
-          <h2 className="mb-6 mt-3 text-4xl font-bold tracking-tight">Related pairs</h2>
+          <h2 className="mb-6 text-4xl font-bold tracking-tight">Related pairs</h2>
           <ProductGrid products={related} variant="catalog" />
         </section>
       ) : null}

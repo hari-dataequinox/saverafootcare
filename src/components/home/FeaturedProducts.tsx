@@ -8,13 +8,11 @@ import { selectItemClass } from "@/lib/selection";
 import type { ProductCard } from "@/types/catalog";
 
 export function FeaturedProducts({
-  kicker,
   heading,
   subtitle,
   tabs,
   products,
 }: {
-  kicker?: string;
   heading?: string;
   subtitle?: string;
   tabs: { label: string; audience?: string; productType?: string }[];
@@ -39,9 +37,8 @@ export function FeaturedProducts({
     <section className="shell section">
       <div className="mb-[30px] flex items-center justify-between gap-[30px] max-md:flex-col max-md:items-start">
         <div className="max-w-[760px]">
-          {kicker ? <span className="kicker">{kicker}</span> : null}
           {heading ? (
-            <h2 className="my-3 text-[clamp(32px,4vw,54px)] font-bold leading-[0.98] tracking-tight">
+            <h2 className="mb-3 text-[clamp(32px,4vw,54px)] font-bold leading-[0.98] tracking-tight">
               {heading}
             </h2>
           ) : null}

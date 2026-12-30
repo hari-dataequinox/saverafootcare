@@ -135,8 +135,7 @@ export function CatalogPage({
     <div className="shell pb-[70px]">
       <div className="mt-[18px] grid overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#eaf1f5,#fff_55%,#ffece1)] max-md:grid-cols-1 md:h-[340px] md:grid-cols-2">
         <div className="flex flex-col items-start justify-center p-[58px] max-md:p-8">
-          <span className="kicker">Collection</span>
-          <h1 className="my-3.5 text-[58px] font-bold leading-[0.95] tracking-[-0.055em] max-md:text-[46px]">
+          <h1 className="mb-3.5 text-[58px] font-bold leading-[0.95] tracking-[-0.055em] max-md:text-[46px]">
             {activeTitle}
           </h1>
           {activeDescription ? (

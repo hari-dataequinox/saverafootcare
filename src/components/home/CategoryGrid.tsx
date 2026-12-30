@@ -12,14 +12,12 @@ const themeClass: Record<string, string> = {
 };
 
 export function CategoryGrid({
-  kicker,
   heading,
   subtitle,
   viewAllUrl,
   viewAllLabel,
   categories,
 }: {
-  kicker?: string;
   heading?: string;
   subtitle?: string;
   viewAllUrl?: string;
@@ -30,9 +28,8 @@ export function CategoryGrid({
     <section className="shell section">
       <div className="mb-[30px] flex items-end justify-between gap-[30px] max-md:flex-col max-md:items-start">
         <div className="max-w-[760px]">
-          {kicker ? <span className="kicker">{kicker}</span> : null}
           {heading ? (
-            <h2 className="my-3 text-[clamp(32px,4vw,54px)] font-bold leading-[0.98] tracking-[-0.05em]">
+            <h2 className="mb-3 text-[clamp(32px,4vw,54px)] font-bold leading-[0.98] tracking-[-0.05em]">
               {heading}
             </h2>
           ) : null}

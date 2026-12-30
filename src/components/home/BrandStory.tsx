@@ -2,14 +2,12 @@ import { CMSImage } from "@/components/shared/CMSImage";
 import type { MediaAsset } from "@/types/catalog";
 
 export function BrandStory({
-  kicker,
   heading,
   body,
   image,
   features,
   miniCards,
 }: {
-  kicker?: string;
   heading?: string;
   body?: string;
   image?: MediaAsset;
@@ -19,9 +17,8 @@ export function BrandStory({
   return (
     <section className="shell section grid items-stretch gap-[60px] max-md:grid-cols-1 md:grid-cols-[0.88fr_1.12fr]">
       <div className="py-[30px]">
-        {kicker ? <span className="kicker">{kicker}</span> : null}
         {heading ? (
-          <h2 className="my-4 text-[clamp(42px,5vw,68px)] font-bold leading-[0.98] tracking-[-0.055em]">
+          <h2 className="mb-4 text-[clamp(42px,5vw,68px)] font-bold leading-[0.98] tracking-[-0.055em]">
             {heading}
           </h2>
         ) : null}

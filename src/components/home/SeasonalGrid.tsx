@@ -4,12 +4,10 @@ import { cn } from "@/lib/utils";
 import type { CampaignCard } from "@/types/catalog";
 
 export function SeasonalGrid({
-  kicker,
   heading,
   subtitle,
   campaigns,
 }: {
-  kicker?: string;
   heading?: string;
   subtitle?: string;
   campaigns: CampaignCard[];
@@ -17,9 +15,8 @@ export function SeasonalGrid({
   return (
     <section className="shell section">
       <div className="mb-[30px] max-w-[760px]">
-        {kicker ? <span className="kicker">{kicker}</span> : null}
         {heading ? (
-          <h2 className="my-3 text-[clamp(32px,4vw,54px)] font-bold leading-[0.98] tracking-tight">
+          <h2 className="mb-3 text-[clamp(32px,4vw,54px)] font-bold leading-[0.98] tracking-tight">
             {heading}
           </h2>
         ) : null}

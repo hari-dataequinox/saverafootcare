@@ -21,8 +21,7 @@ export default async function StoresPage() {
   const stores = await getStores().catch(() => []);
   return (
     <div className="shell pb-20 pt-10">
-      <span className="kicker">RETAIL</span>
-      <h1 className="mt-3 mb-4 text-[clamp(36px,5vw,64px)] font-bold tracking-tight">Find a store</h1>
+      <h1 className="mb-4 text-[clamp(36px,5vw,64px)] font-bold tracking-tight">Find a store</h1>
       <p className="mb-4 max-w-2xl text-muted-foreground">
         Savera brings together two ways to shop: explore our own footwear collection online, then visit
         our Kozhikode showroom to try pairs in person and browse leading partner brands.
@@ -102,8 +101,7 @@ export default async function StoresPage() {
           </div>
 
           <aside className="h-fit rounded-[22px] border border-[#ececea] bg-[linear-gradient(160deg,#fff8f4,#f4f7f6)] p-6 md:p-8">
-            <span className="kicker">IN STORE</span>
-            <h2 className="my-3 text-2xl font-bold">Partner brands we carry</h2>
+            <h2 className="mb-3 text-2xl font-bold">Partner brands we carry</h2>
             <p className="mb-5 text-sm leading-relaxed text-[#6d737a]">
               Our G.H Road showroom stocks trusted footwear names alongside the Savera collection — from
               everyday pairs to occasion styles for the whole family.

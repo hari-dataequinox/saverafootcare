@@ -25,8 +25,7 @@ export default async function OurStoryPage() {
     <div className="shell story-page pb-20">
       <section className="mt-[18px] grid min-h-[600px] overflow-hidden rounded-[28px] bg-[linear-gradient(110deg,#fff3ed,#f4f6f5)] max-md:min-h-0 max-md:grid-cols-1 md:grid-cols-[1.06fr_0.94fr]">
         <div className="flex flex-col justify-center p-[74px] max-md:p-11">
-          <span className="kicker">{story?.eyebrow || "OUR STORY"}</span>
-          <h1 className="my-[18px] text-[68px] font-bold leading-[0.93] tracking-[-0.06em] max-md:text-[48px]">
+          <h1 className="mb-[18px] text-[68px] font-bold leading-[0.93] tracking-[-0.06em] max-md:text-[48px]">
             {story?.headline || "Comfort is not an extra. It is the starting point."}
           </h1>
           <p className="max-w-[620px] text-base leading-[1.7] text-[#6d737a]">
@@ -72,8 +71,7 @@ export default async function OurStoryPage() {
           </div>
         </div>
         <div className="flex flex-col items-start justify-center p-[62px] max-md:p-9">
-          <span className="kicker">THE SAVERA COLLECTION</span>
-          <h2 className="my-4 text-[48px] font-bold leading-[0.98] tracking-tight max-md:text-[38px]">
+          <h2 className="mb-4 text-[48px] font-bold leading-[0.98] tracking-tight max-md:text-[38px]">
             {story?.splitHeading || "A complete footwear family, not a single silhouette."}
           </h2>
           <p className="mb-6 leading-relaxed text-[#747a80]">
@@ -90,8 +88,7 @@ export default async function OurStoryPage() {
         <section className="mt-10 overflow-hidden rounded-[28px] border border-[#ececea] bg-[linear-gradient(135deg,#f7faf9,#fff8f4)] p-8 max-md:p-6 md:p-12">
           <div className="grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
             <div>
-              <span className="kicker">VISIT US</span>
-              <h2 className="my-4 text-[40px] font-bold leading-[0.98] tracking-tight max-md:text-[32px]">
+              <h2 className="mb-4 text-[40px] font-bold leading-[0.98] tracking-tight max-md:text-[32px]">
                 {story?.retailHeading || "A trusted footwear destination on G.H Road."}
               </h2>
               <p className="max-w-xl leading-relaxed text-[#747a80]">

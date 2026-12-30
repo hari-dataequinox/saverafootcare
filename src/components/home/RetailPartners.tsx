@@ -3,7 +3,6 @@ import { ArrowRight, MapPin, Phone, Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 export function RetailPartners({
-  kicker,
   heading,
   subtitle,
   body,
@@ -14,7 +13,6 @@ export function RetailPartners({
   secondaryCtaLabel,
   secondaryCtaUrl,
 }: {
-  kicker?: string;
   heading?: string;
   subtitle?: string;
   body?: string;
@@ -30,9 +28,8 @@ export function RetailPartners({
       <div className="shell">
         <div className="grid gap-10 overflow-hidden rounded-[28px] border border-[#ececea] bg-[linear-gradient(135deg,#fff8f4_0%,#f4f7f6_52%,#eef3f6_100%)] p-8 max-md:p-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:p-12">
           <div>
-            {kicker ? <span className="kicker">{kicker}</span> : null}
             {heading ? (
-              <h2 className="my-4 text-[clamp(30px,4.5vw,52px)] font-bold uppercase leading-[0.95] tracking-[-0.04em]">
+              <h2 className="mb-4 text-[clamp(30px,4.5vw,52px)] font-bold uppercase leading-[0.95] tracking-[-0.04em]">
                 {heading}
               </h2>
             ) : null}

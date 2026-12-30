@@ -23,8 +23,7 @@ export function ProductSpecs({
   return (
     <section className="mt-[70px] grid grid-cols-[0.8fr_1.2fr] gap-[70px] rounded-[28px] bg-[#111a23] p-12 text-white max-md:grid-cols-1 max-md:gap-6 max-md:p-[30px]">
       <div>
-        <span className="kicker kicker--light">Specifications</span>
-        <h2 className="mt-3.5 text-[42px] font-bold tracking-tight">Built for how you actually move.</h2>
+        <h2 className="text-[42px] font-bold tracking-tight">Built for how you actually move.</h2>
       </div>
       <div className="grid grid-cols-2 max-md:grid-cols-1">
         {rows.map(([label, value]) => (

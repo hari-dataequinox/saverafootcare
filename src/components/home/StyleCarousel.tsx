@@ -6,12 +6,10 @@ import { cn } from "@/lib/utils";
 import type { ProductCard } from "@/types/catalog";
 
 export function StyleCarousel({
-  kicker,
   heading,
   subtitle,
   products,
 }: {
-  kicker?: string;
   heading?: string;
   subtitle?: string;
   products: ProductCard[];
@@ -57,9 +55,8 @@ export function StyleCarousel({
   return (
     <section className="section overflow-hidden">
       <div className="shell mb-8 text-center">
-        {kicker ? <span className="kicker justify-center">{kicker}</span> : null}
         {heading ? (
-          <h2 className="my-3 text-[clamp(30px,5vw,56px)] font-bold uppercase leading-[0.95] tracking-[-0.04em]">
+          <h2 className="mb-3 text-[clamp(30px,5vw,56px)] font-bold uppercase leading-[0.95] tracking-[-0.04em]">
             {heading}
           </h2>
         ) : null}

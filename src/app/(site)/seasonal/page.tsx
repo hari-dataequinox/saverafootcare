@@ -18,8 +18,7 @@ export default async function SeasonalIndexPage() {
   return (
     <div className="shell pb-20">
       <div className="py-10">
-        <span className="kicker">SEASONAL</span>
-        <h1 className="mt-3 text-[clamp(40px,6vw,72px)] font-bold tracking-tight">Fresh stories for the current moment.</h1>
+        <h1 className="text-[clamp(40px,6vw,72px)] font-bold tracking-tight">Fresh stories for the current moment.</h1>
       </div>
       {campaigns.length === 0 ? (
         <p className="text-muted-foreground">No live campaigns right now. Browse the <Link href="/collections" className="underline">catalog</Link>.</p>
