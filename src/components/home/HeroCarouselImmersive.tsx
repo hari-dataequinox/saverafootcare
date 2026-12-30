@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { CMSImage } from "@/components/shared/CMSImage";
@@ -16,6 +16,20 @@ import type { HeroSlide } from "@/types/catalog";
 export function HeroCarouselImmersive({ slides }: { slides: HeroSlide[] }) {
   const { index, direction, reduced, goNext, goPrev } = useSlideCarousel(slides.length, 7000);
   const slide = slides[index];
+  const firstSlide = useRef(true);
+  const [animateSlide, setAnimateSlide] = useState(false);
+  const [prefetchRest, setPrefetchRest] = useState(false);
+  useEffect(() => {
+    if (firstSlide.current) {
+      firstSlide.current = false;
+      return;
+    }
+    setAnimateSlide(true);
+  }, [index]);
+  useEffect(() => {
+    const id = window.setTimeout(() => setPrefetchRest(true), 200);
+    return () => window.clearTimeout(id);
+  }, []);
   const palette = immersivePalette(slide?.theme);
   const [headlineA, headlineB] = splitHeroHeadline(slide?.headline || "");
 
@@ -102,23 +116,35 @@ export function HeroCarouselImmersive({ slides }: { slides: HeroSlide[] }) {
                 </svg>
               ) : null}
 
-              <SlideTransition
-                slideKey={`immersive-shoe-${index}`}
-                direction={direction}
-                variant="image"
-                reduced={reduced}
-                className="absolute inset-[0%] z-2 flex items-center justify-center"
-              >
+              <div className="absolute inset-[0%] z-2 flex items-center justify-center">
                 <div className="relative h-[min(560px,56vh)] w-[min(720px,88vw)] max-md:h-[min(380px,48vh)] max-md:w-[95vw]">
-                  <CMSImage
-                    asset={slide.image}
-                    fill
-                    className="object-contain object-center drop-shadow-[0_44px_40px_rgba(32,35,37,0.2)] -rotate-[14deg] scale-[1.38] max-md:-rotate-[8deg] max-md:scale-[1.22]"
-                    sizes="(max-width: 760px) 92vw, 55vw"
-                    priority
-                  />
+                  {slides.map((item, slideIndex) => {
+                    if (slideIndex !== 0 && slideIndex !== index && !prefetchRest) return null;
+                    const visible = slideIndex === index;
+                    const motion =
+                      visible && animateSlide && !reduced
+                        ? direction >= 0
+                          ? "slide-enter-image-forward"
+                          : "slide-enter-image-back"
+                        : "";
+                    return (
+                      <CMSImage
+                        key={item.image?.url || slideIndex}
+                        asset={item.image}
+                        fill
+                        className={
+                          visible
+                            ? `object-contain object-center drop-shadow-[0_44px_40px_rgba(32,35,37,0.2)] -rotate-[14deg] scale-[1.38] max-md:-rotate-[8deg] max-md:scale-[1.22] ${motion}`
+                            : "pointer-events-none object-contain object-center opacity-0"
+                        }
+                        sizes="(max-width: 760px) 92vw, 55vw"
+                        priority={slideIndex === 0}
+                        loading={slideIndex === 0 ? "eager" : "lazy"}
+                      />
+                    );
+                  })}
                 </div>
-              </SlideTransition>
+              </div>
 
               {slide.pills[0] ? (
                 <SlideTransition

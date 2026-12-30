@@ -16,7 +16,7 @@ export async function buildMetadata(input: Partial<SeoData> & { path: string }):
     "Comfort-led footwear designed for everyday movement.";
   const canonical = input.canonical || `${site}${input.path}`;
   const ogImage =
-    input.ogImage || toMediaAsset(defaults?.ogImage as never)?.url || `${site}/brand/savera-logo.png`;
+    input.ogImage || toMediaAsset(defaults?.ogImage as never, "og")?.url || `${site}/brand/savera-logo.png`;
 
   return {
     title,

@@ -1,4 +1,13 @@
 import type { MediaAsset, ColorOption } from "@/types/catalog";
+import { storefrontMediaUrl } from "@/lib/media-url";
+
+export type MediaSizeName = "card" | "hero" | "og";
+
+type MediaSize = {
+  url?: string | null;
+  width?: number | null;
+  height?: number | null;
+};
 
 type MaybeMedia = {
   url?: string | null;
@@ -6,25 +15,37 @@ type MaybeMedia = {
   alt?: string | null;
   width?: number | null;
   height?: number | null;
-  sizes?: { card?: { url?: string | null }; hero?: { url?: string | null } };
+  sizes?: {
+    card?: MediaSize | null;
+    hero?: MediaSize | null;
+    og?: MediaSize | null;
+  };
 } | string | number | null | undefined;
 
-export function mediaUrl(doc: MaybeMedia, size?: "card" | "hero"): string | undefined {
-  if (!doc || typeof doc === "string" || typeof doc === "number") return undefined;
-  if (size === "card" && doc.sizes?.card?.url) return doc.sizes.card.url;
-  if (size === "hero" && doc.sizes?.hero?.url) return doc.sizes.hero.url;
-  return doc.url ?? undefined;
+function sizedMedia(doc: Exclude<MaybeMedia, string | number | null | undefined>, size?: MediaSizeName) {
+  if (!size) return undefined;
+  const sized = doc.sizes?.[size];
+  if (!sized?.url) return undefined;
+  return sized;
 }
 
-export function toMediaAsset(doc: MaybeMedia, size?: "card" | "hero"): MediaAsset | undefined {
+export function mediaUrl(doc: MaybeMedia, size?: MediaSizeName): string | undefined {
   if (!doc || typeof doc === "string" || typeof doc === "number") return undefined;
-  const url = mediaUrl(doc, size);
-  if (!url) return undefined;
+  const url = sizedMedia(doc, size)?.url ?? doc.url ?? undefined;
+  return url ? storefrontMediaUrl(url) : undefined;
+}
+
+export function toMediaAsset(doc: MaybeMedia, size?: MediaSizeName): MediaAsset | undefined {
+  if (!doc || typeof doc === "string" || typeof doc === "number") return undefined;
+  const sized = sizedMedia(doc, size);
+  const rawUrl = sized?.url ?? doc.url ?? undefined;
+  if (!rawUrl) return undefined;
+  const url = storefrontMediaUrl(rawUrl);
   return {
     url,
     alt: doc.alt || "",
-    width: doc.width ?? undefined,
-    height: doc.height ?? undefined,
+    width: sized?.width ?? doc.width ?? undefined,
+    height: sized?.height ?? doc.height ?? undefined,
   };
 }
 

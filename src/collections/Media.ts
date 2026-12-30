@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { anyone, authenticated } from "@/access";
+import { revalidateCollection } from "@/hooks/revalidate";
 
 export const Media: CollectionConfig = {
   slug: "media",
@@ -11,6 +12,9 @@ export const Media: CollectionConfig = {
   },
   admin: {
     group: "Content",
+  },
+  hooks: {
+    afterChange: [revalidateCollection(["media", "home"], ["/", "/collections", "/seasonal", "/our-story"])],
   },
   fields: [
     {
@@ -41,10 +45,35 @@ export const Media: CollectionConfig = {
   upload: {
     mimeTypes: ["image/*"],
     focalPoint: true,
+    modifyResponseHeaders: ({ headers }) => {
+      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      return headers;
+    },
     imageSizes: [
-      { name: "card", width: 640, height: 800, position: "centre" },
-      { name: "hero", width: 1600, height: 1200, position: "centre" },
-      { name: "og", width: 1200, height: 630, position: "centre" },
+      {
+        name: "card",
+        width: 640,
+        height: 800,
+        position: "centre",
+        withoutEnlargement: true,
+        formatOptions: { format: "webp", options: { quality: 78 } },
+      },
+      {
+        name: "hero",
+        width: 1200,
+        height: 1500,
+        position: "centre",
+        withoutEnlargement: true,
+        formatOptions: { format: "webp", options: { quality: 80 } },
+      },
+      {
+        name: "og",
+        width: 1200,
+        height: 630,
+        position: "centre",
+        withoutEnlargement: true,
+        formatOptions: { format: "webp", options: { quality: 78 } },
+      },
     ],
   },
 };

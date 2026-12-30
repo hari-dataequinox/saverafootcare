@@ -16,6 +16,7 @@ export function Logo({
         alt="Savera"
         width={1056}
         height={534}
+        sizes="148px"
         className={cn("h-12 w-auto object-contain sm:h-14", light && "brightness-0 invert")}
         priority
       />

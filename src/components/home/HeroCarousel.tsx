@@ -9,11 +9,25 @@ import { useSlideCarousel } from "@/hooks/useSlideCarousel";
 import { classicHeroPalette } from "@/lib/catalog/hero-variants";
 import { track } from "@/lib/analytics";
 import type { HeroSlide } from "@/types/catalog";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const { index, direction, reduced, goNext, goPrev } = useSlideCarousel(slides.length, 7000);
   const slide = slides[index];
+  const firstSlide = useRef(true);
+  const [animateSlide, setAnimateSlide] = useState(false);
+  const [prefetchRest, setPrefetchRest] = useState(false);
+  useEffect(() => {
+    if (firstSlide.current) {
+      firstSlide.current = false;
+      return;
+    }
+    setAnimateSlide(true);
+  }, [index]);
+  useEffect(() => {
+    const id = window.setTimeout(() => setPrefetchRest(true), 200);
+    return () => window.clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     track("hero_view", { index });
@@ -94,20 +108,32 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             className="absolute aspect-square w-[76%] rounded-full"
             style={{ background: palette.productHalo }}
           />
-          <SlideTransition
-            slideKey={`hero-media-${index}`}
-            direction={direction}
-            variant="media"
-            reduced={reduced}
-            className="relative w-full"
-          >
+          <div className="relative w-full">
             <div className="relative mx-auto w-[88%] max-h-[520px] rotate-[-6deg] drop-shadow-[0_38px_30px_rgba(56,41,31,0.18)]">
-              <CMSImage
-                asset={slide.image}
-                className="max-h-[520px] w-full object-contain"
-                sizes="(max-width: 760px) 90vw, 45vw"
-                priority
-              />
+              {slides.map((item, slideIndex) => {
+                if (slideIndex !== 0 && slideIndex !== index && !prefetchRest) return null;
+                const visible = slideIndex === index;
+                const motion =
+                  visible && animateSlide && !reduced
+                    ? direction >= 0
+                      ? "slide-enter-media-forward"
+                      : "slide-enter-media-back"
+                    : "";
+                return (
+                  <CMSImage
+                    key={item.image?.url || slideIndex}
+                    asset={item.image}
+                    className={
+                      visible
+                        ? `max-h-[520px] w-full object-contain ${motion}`
+                        : "pointer-events-none absolute inset-0 max-h-[520px] w-full object-contain opacity-0"
+                    }
+                    sizes="(max-width: 760px) 90vw, 45vw"
+                    priority={slideIndex === 0}
+                    loading={slideIndex === 0 ? "eager" : "lazy"}
+                  />
+                );
+              })}
             </div>
             {slide.pills[0] ? (
               <div className="feature-pill absolute right-[7%] top-[24%] hidden items-center gap-2 rounded-2xl border border-foreground/6 bg-white/92 px-3 py-2.5 shadow-[var(--shadow-soft)] backdrop-blur lg:flex">
@@ -131,7 +157,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 </div>
               </div>
             ) : null}
-          </SlideTransition>
+          </div>
         </div>
 
         {slides.length > 1 ? (

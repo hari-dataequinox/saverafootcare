@@ -35,7 +35,7 @@ export default async function SeasonalPage({ params }: { params: Promise<{ slug:
       <section className="mt-[18px] grid overflow-hidden rounded-[28px] bg-navy text-white max-md:grid-cols-1 md:grid-cols-2">
         <div className="relative min-h-[360px]">
           <CMSImage
-            asset={toMediaAsset(campaign.desktopImage) || toMediaAsset(campaign.mobileImage)}
+            asset={toMediaAsset(campaign.desktopImage, "hero") || toMediaAsset(campaign.mobileImage, "hero")}
             className="h-full w-full object-cover"
             sizes="50vw"
           />

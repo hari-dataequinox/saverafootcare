@@ -1,5 +1,6 @@
 import { cache } from "react";
-import { draftMode } from "next/headers";
+import { unstable_cache } from "next/cache";
+import { cookies, draftMode } from "next/headers";
 import { getPayloadClient } from "./client";
 import { toMediaAsset, toProductCard, toProductDetail, relSlug } from "./mappers";
 import { buildProductWhere, sortToPayload } from "@/lib/catalog/filters";
@@ -18,18 +19,82 @@ import type {
 } from "@/types/catalog";
 
 const DEPTH = 2;
+const PUBLIC_REVALIDATE = 120;
 
 async function draft() {
   try {
+    const store = await cookies();
+    if (!store.has("__prerender_bypass")) return false;
     return (await draftMode()).isEnabled;
   } catch {
     return false;
   }
 }
 
+const readHeader = unstable_cache(
+  async () => {
+    const payload = await getPayloadClient();
+    return payload.findGlobal({ slug: "header", depth: 0 });
+  },
+  ["payload-header"],
+  { tags: ["header"], revalidate: PUBLIC_REVALIDATE }
+);
+
+const readFooter = unstable_cache(
+  async () => {
+    const payload = await getPayloadClient();
+    return payload.findGlobal({ slug: "footer", depth: 0 });
+  },
+  ["payload-footer"],
+  { tags: ["footer"], revalidate: PUBLIC_REVALIDATE }
+);
+
+const readSeoDefaults = unstable_cache(
+  async () => {
+    const payload = await getPayloadClient();
+    return payload.findGlobal({
+      slug: "seo-defaults",
+      depth: 1,
+      select: {
+        defaultTitle: true,
+        titleTemplate: true,
+        defaultDescription: true,
+        ogImage: true,
+      },
+    });
+  },
+  ["payload-seo-defaults"],
+  { tags: ["seo"], revalidate: PUBLIC_REVALIDATE }
+);
+
+const readHomepage = unstable_cache(
+  async () => {
+    const payload = await getPayloadClient();
+    return payload.findGlobal({
+      slug: "homepage",
+      depth: DEPTH,
+      draft: false,
+    });
+  },
+  ["payload-homepage"],
+  { tags: ["home"], revalidate: PUBLIC_REVALIDATE }
+);
+
+const readOurStory = unstable_cache(
+  async () => {
+    const payload = await getPayloadClient();
+    return payload.findGlobal({
+      slug: "our-story",
+      depth: 1,
+      draft: false,
+    });
+  },
+  ["payload-our-story"],
+  { tags: ["our-story"], revalidate: PUBLIC_REVALIDATE }
+);
+
 export const getHeader = cache(async (): Promise<HeaderData> => {
-  const payload = await getPayloadClient();
-  const doc = await payload.findGlobal({ slug: "header", depth: 0 });
+  const doc = await readHeader();
   return {
     navItems: (doc.navItems ?? []).map((n) => ({
       label: n.label,
@@ -41,8 +106,7 @@ export const getHeader = cache(async (): Promise<HeaderData> => {
 });
 
 export const getFooter = cache(async (): Promise<FooterData> => {
-  const payload = await getPayloadClient();
-  const doc = await payload.findGlobal({ slug: "footer", depth: 0 });
+  const doc = await readFooter();
   return {
     brandSummary: doc.brandSummary || undefined,
     newsletterEyebrow: doc.newsletterEyebrow || undefined,
@@ -63,28 +127,31 @@ export const getWebsiteSettings = cache(async () => {
 });
 
 export const getSeoDefaults = cache(async () => {
-  const payload = await getPayloadClient();
-  return payload.findGlobal({ slug: "seo-defaults", depth: 1 });
+  return readSeoDefaults();
 });
 
 export const getHomepage = cache(async () => {
-  const payload = await getPayloadClient();
-  const draftEnabled = await draft();
-  return payload.findGlobal({
-    slug: "homepage",
-    depth: DEPTH,
-    draft: draftEnabled,
-  });
+  if (await draft()) {
+    const payload = await getPayloadClient();
+    return payload.findGlobal({
+      slug: "homepage",
+      depth: DEPTH,
+      draft: true,
+    });
+  }
+  return readHomepage();
 });
 
 export const getOurStory = cache(async () => {
-  const payload = await getPayloadClient();
-  const draftEnabled = await draft();
-  return payload.findGlobal({
-    slug: "our-story",
-    depth: 1,
-    draft: draftEnabled,
-  });
+  if (await draft()) {
+    const payload = await getPayloadClient();
+    return payload.findGlobal({
+      slug: "our-story",
+      depth: 1,
+      draft: true,
+    });
+  }
+  return readOurStory();
 });
 
 export const getCategories = cache(async (): Promise<CategoryTile[]> => {
@@ -106,7 +173,7 @@ export const getCategories = cache(async (): Promise<CategoryTile[]> => {
       subtitle: doc.subtitle || undefined,
       theme: doc.theme || undefined,
       href,
-      image: toMediaAsset(doc.cardImage),
+      image: toMediaAsset(doc.cardImage, "card"),
     };
   });
 });
@@ -263,7 +330,7 @@ export async function getLiveCampaigns(type?: string): Promise<CampaignCard[]> {
       ctaLabel: c.ctaLabel || undefined,
       ctaDestination: c.ctaDestination || undefined,
       theme: c.theme || undefined,
-      image: toMediaAsset(c.desktopImage) || toMediaAsset(c.mobileImage),
+      image: toMediaAsset(c.desktopImage, "card") || toMediaAsset(c.mobileImage, "card"),
     }));
 }
 
@@ -317,7 +384,7 @@ export function mapHeroSlides(block: {
       ctaUrl: s.ctaUrl || undefined,
       secondaryCtaLabel: s.secondaryCtaLabel || undefined,
       secondaryCtaUrl: s.secondaryCtaUrl || undefined,
-      image: toMediaAsset(s.image as never),
+      image: toMediaAsset(s.image as never, "hero"),
       theme: s.theme || undefined,
       pills: (s.pills ?? []).map((p) => ({
         title: p.title || undefined,

@@ -38,7 +38,7 @@ export default async function OurStoryPage() {
           <div className="absolute aspect-square w-[82%] rounded-full bg-[#f8cdb8]" />
           <div className="relative w-[92%] -rotate-[5deg]">
             <CMSImage
-              asset={toMediaAsset(story?.heroImage)}
+              asset={toMediaAsset(story?.heroImage, "hero")}
               className="w-full object-contain drop-shadow-[0_30px_25px_rgba(0,0,0,0.16)]"
               sizes="45vw"
             />
@@ -65,7 +65,7 @@ export default async function OurStoryPage() {
         <div className="grid min-h-[520px] place-items-center bg-[#ede3dc] max-md:min-h-[330px]">
           <div className="w-[75%]">
             <CMSImage
-              asset={toMediaAsset(story?.splitImage)}
+              asset={toMediaAsset(story?.splitImage, "hero")}
               className="w-full object-contain drop-shadow-[0_26px_20px_rgba(0,0,0,0.16)]"
               sizes="40vw"
             />

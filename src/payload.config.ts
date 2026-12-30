@@ -106,6 +106,7 @@ export default buildConfig({
           s3Storage({
             collections: { media: true },
             bucket: process.env.S3_BUCKET as string,
+            signedDownloads: true,
             config: {
               credentials: {
                 accessKeyId: process.env.S3_ACCESS_KEY_ID as string,

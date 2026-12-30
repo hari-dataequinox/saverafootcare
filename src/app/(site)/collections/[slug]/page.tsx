@@ -54,7 +54,7 @@ export default async function CollectionSlugPage({
         ("headline" in doc ? doc.headline : undefined) ||
         undefined
       }
-      image={toMediaAsset(doc.heroImage)}
+      image={toMediaAsset(doc.heroImage, "hero")}
       basePath={`/collections/${slug}`}
       query={query}
       result={result}

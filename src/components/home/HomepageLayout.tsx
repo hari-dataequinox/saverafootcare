@@ -47,7 +47,7 @@ export function HomepageLayout({
                     subtitle: (c.subtitle as string) || undefined,
                     theme: (c.theme as string) || undefined,
                     href: audience ? `/${audience}` : `/collections/${c.slug}`,
-                    image: toMediaAsset(c.cardImage as never),
+                    image: toMediaAsset(c.cardImage as never, "card"),
                   } satisfies CategoryTile;
                 })
               : [];
@@ -109,7 +109,7 @@ export function HomepageLayout({
               ? (block.highlights as Array<Record<string, unknown>>).map((h) => ({
                   title: String(h.title || ""),
                   body: String(h.body || ""),
-                  image: toMediaAsset(h.image as never),
+                  image: toMediaAsset(h.image as never, "card"),
                   theme: (h.theme as string) || undefined,
                   span: (h.span as CraftHighlight["span"]) || "standard",
                 }))
@@ -171,7 +171,7 @@ export function HomepageLayout({
                 kicker={block.kicker as string}
                 heading={block.heading as string}
                 body={block.body as string}
-                image={toMediaAsset(block.image as never)}
+                image={toMediaAsset(block.image as never, "card")}
                 features={Array.isArray(block.features) ? (block.features as never) : []}
                 miniCards={Array.isArray(block.miniCards) ? (block.miniCards as never) : []}
               />
@@ -210,7 +210,7 @@ function liveCampaigns(raw: unknown): CampaignCard[] {
         ctaLabel: (row.ctaLabel as string) || undefined,
         ctaDestination: (row.ctaDestination as string) || undefined,
         theme: (row.theme as string) || undefined,
-        image: toMediaAsset(row.desktopImage as never) || toMediaAsset(row.mobileImage as never),
+        image: toMediaAsset(row.desktopImage as never, "card") || toMediaAsset(row.mobileImage as never, "card"),
       };
     });
 }

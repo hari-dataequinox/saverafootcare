@@ -8,14 +8,20 @@ export function CMSImage({
   sizes,
   priority,
   fill,
+  loading,
 }: {
   asset?: MediaAsset;
   className?: string;
   sizes?: string;
   priority?: boolean;
   fill?: boolean;
+  loading?: "eager" | "lazy";
 }) {
   if (!asset?.url) return null;
+  // Hero/card files are already sized WebP, so skip a second optimizer hop.
+  const unoptimized =
+    asset.url.startsWith("/api/media/file/") || asset.url.startsWith("/media/");
+  const fetchPriority = priority ? "high" : undefined;
   if (fill) {
     return (
       <Image
@@ -25,6 +31,9 @@ export function CMSImage({
         className={cn("object-contain", className)}
         sizes={sizes}
         priority={priority}
+        fetchPriority={fetchPriority}
+        loading={priority ? "eager" : loading}
+        unoptimized={unoptimized}
       />
     );
   }
@@ -37,6 +46,9 @@ export function CMSImage({
       className={className}
       sizes={sizes}
       priority={priority}
+      fetchPriority={fetchPriority}
+      loading={priority ? "eager" : loading}
+      unoptimized={unoptimized}
     />
   );
 }

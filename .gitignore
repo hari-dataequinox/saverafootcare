@@ -43,5 +43,6 @@ next-env.d.ts
 # payload media (local disk)
 /media
 /public/media
+/.cache
 savera.db
 savera.db-*

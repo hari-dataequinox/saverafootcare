@@ -14,10 +14,33 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "**" },
       { protocol: "http", hostname: "localhost" },
     ],
-    localPatterns: [{ pathname: "/api/media/file/**" }, { pathname: "/seed/**" }, { pathname: "/brand/**" }],
+    localPatterns: [
+      { pathname: "/api/media/file/**" },
+      { pathname: "/media/**" },
+      { pathname: "/seed/**" },
+      { pathname: "/brand/**" },
+    ],
   },
   async headers() {
     return [
+      {
+        source: "/api/media/file/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/media/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
       {
         source: "/(.*)",
         headers: [
