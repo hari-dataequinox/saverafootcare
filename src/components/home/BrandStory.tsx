@@ -26,11 +26,11 @@ export function BrandStory({
           </h2>
         ) : null}
         {body ? <p className="max-w-[620px] leading-[1.7] text-[#6f747b]">{body}</p> : null}
-        <div className="mt-[38px] grid grid-cols-2 border-t border-border max-md:grid-cols-1">
+        <div className="mt-[38px] grid grid-cols-2 border-t border-border">
           {features.map((f) => (
             <div
               key={f.title}
-              className="grid grid-cols-[34px_1fr] gap-x-2 border-b border-border py-5 pr-[18px] odd:border-r max-md:odd:border-r-0 max-md:even:pl-0 even:pl-[18px]"
+              className="grid grid-cols-[34px_1fr] gap-x-2 border-b border-border py-5 pr-[18px] odd:border-r even:pl-[18px] max-md:py-4 max-md:pr-3 max-md:even:pl-3"
             >
               <span className="pt-0.5 text-[10px] text-primary">{f.index}</span>
               <strong className="text-[13px]">{f.title}</strong>

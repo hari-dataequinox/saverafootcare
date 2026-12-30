@@ -22,10 +22,10 @@ export function ProductGrid({
   return (
     <div
       className={cn(
-        "grid gap-3.5",
+        "grid gap-3.5 max-md:gap-2.5",
         variant === "home"
-          ? "grid-cols-4 max-[1100px]:grid-cols-2 max-[480px]:grid-cols-1"
-          : "grid-cols-3 max-[1100px]:grid-cols-2 max-[480px]:grid-cols-1"
+          ? "grid-cols-4 max-[1100px]:grid-cols-2"
+          : "grid-cols-3 max-[1100px]:grid-cols-2"
       )}
     >
       {products.map((p, i) => (
@@ -37,10 +37,10 @@ export function ProductGrid({
 
 export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-4 gap-3.5 max-[1100px]:grid-cols-2">
+    <div className="grid grid-cols-4 gap-3.5 max-[1100px]:grid-cols-2 max-md:gap-2.5">
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="overflow-hidden rounded-[20px] bg-white">
-          <Skeleton className="h-[290px] w-full" />
+          <Skeleton className="h-[290px] w-full max-md:h-[148px]" />
           <div className="space-y-2 p-4">
             <Skeleton className="h-3 w-24" />
             <Skeleton className="h-5 w-40" />

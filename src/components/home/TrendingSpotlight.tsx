@@ -29,6 +29,7 @@ export function TrendingSpotlight({
   const sliceStart = page * 5;
   const currentSpotlight = all[sliceStart] || spotlight;
   const gridItems = all.slice(sliceStart + 1, sliceStart + 5);
+  const pageItems = [currentSpotlight, ...gridItems];
 
   return (
     <section className="shell section">
@@ -77,16 +78,27 @@ export function TrendingSpotlight({
         direction={direction}
         variant="grid"
         reduced={reduced}
-        className="grid gap-3.5 max-md:grid-cols-1 md:grid-cols-[1.12fr_1fr] md:grid-rows-2 md:items-stretch"
       >
-        <div className="h-full min-h-[min(600px,76vh)] md:row-span-2">
-          <ShowcaseProductCard product={currentSpotlight} variant="spotlight" priority />
+        <div className="grid grid-cols-2 gap-2.5 md:hidden">
+          {pageItems.map((product, i) => (
+            <ShowcaseProductCard
+              key={product.id}
+              product={product}
+              variant="standard"
+              priority={i === 0}
+            />
+          ))}
         </div>
-        {gridItems.map((product, i) => (
-          <div key={product.id} className="h-full min-h-[295px]">
-            <ShowcaseProductCard product={product} variant="standard" priority={i === 0} />
+        <div className="hidden gap-3.5 md:grid md:grid-cols-[1.12fr_1fr] md:grid-rows-2 md:items-stretch">
+          <div className="h-full min-h-[min(600px,76vh)] md:row-span-2">
+            <ShowcaseProductCard product={currentSpotlight} variant="spotlight" priority />
           </div>
-        ))}
+          {gridItems.map((product, i) => (
+            <div key={product.id} className="h-full min-h-[295px]">
+              <ShowcaseProductCard product={product} variant="standard" priority={i === 0} />
+            </div>
+          ))}
+        </div>
       </SlideTransition>
     </section>
   );

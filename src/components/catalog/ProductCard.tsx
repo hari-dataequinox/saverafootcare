@@ -22,16 +22,16 @@ export function ProductCardView({
 
   return (
     <article className="product-card">
-      <div className="relative h-[290px] overflow-hidden bg-gradient-to-b from-[#fafbfb] to-[#f4f4f2] max-md:h-[220px]">
+      <div className="relative h-[290px] overflow-hidden bg-gradient-to-b from-[#fafbfb] to-[#f4f4f2] max-md:h-[148px]">
         {product.badge ? (
-          <span className="absolute left-3.5 top-3.5 z-2">
+          <span className="absolute left-3.5 top-3.5 z-2 max-md:left-2 max-md:top-2">
             <Badge>{product.badge}</Badge>
           </span>
         ) : null}
         <button
           type="button"
           className={cn(
-            "absolute right-3 top-2.5 z-3 grid h-[35px] w-[35px] place-items-center rounded-full border-0 bg-white/82 text-[#58616a]",
+            "absolute right-3 top-2.5 z-3 grid h-[35px] w-[35px] place-items-center rounded-full border-0 bg-white/82 text-[#58616a] max-md:right-2 max-md:top-2 max-md:h-8 max-md:w-8",
             wished && "text-primary"
           )}
           aria-label={wished ? "Remove from wishlist" : "Save to wishlist"}
@@ -41,7 +41,7 @@ export function ProductCardView({
         </button>
         <Link
           href={`/products/${product.slug}`}
-          className="block h-full px-[26px] pb-5 pt-[34px]"
+          className="block h-full px-[26px] pb-5 pt-[34px] max-md:px-3 max-md:pb-2 max-md:pt-8"
           onClick={() => track("product_card_click", { product_id: product.id })}
         >
           <CMSImage
@@ -58,16 +58,16 @@ export function ProductCardView({
           <span className="text-[10px]">View details</span>
         </Link>
       </div>
-      <div className="grid grid-cols-[1fr_auto] gap-x-2.5 gap-y-1 p-4">
+      <div className="grid grid-cols-[1fr_auto] gap-x-2.5 gap-y-1 p-4 max-md:gap-x-1.5 max-md:p-2.5">
         <div>
-          <div className="text-[9px] uppercase tracking-[0.08em] text-[#8d9297]">
+          <div className="text-[9px] uppercase tracking-[0.08em] text-[#8d9297] max-md:truncate">
             {product.productType} · {product.audience}
           </div>
-          <h3 className="mt-1 text-base font-semibold">
+          <h3 className="mt-1 text-base font-semibold max-md:text-[13px] max-md:leading-tight">
             <Link href={`/products/${product.slug}`}>{product.name}</Link>
           </h3>
         </div>
-        <div className="pt-3 text-sm font-bold">
+        <div className="pt-3 text-sm font-bold max-md:pt-3.5 max-md:text-[12px]">
           {formatPrice(product.displayPrice, product.currency)}
         </div>
         <div className="col-span-full mt-2.5 flex items-center justify-between">

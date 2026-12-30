@@ -17,9 +17,9 @@ const variantStyles = {
     sizes: "(max-width: 760px) 90vw, 42vw",
   },
   standard: {
-    card: "min-h-[295px] max-md:min-h-[265px]",
-    imageZone: "min-h-[175px] max-md:min-h-[155px]",
-    imageScale: "scale-[1.1] max-md:scale-[1.06]",
+    card: "min-h-[295px] max-md:min-h-[228px]",
+    imageZone: "min-h-[175px] max-md:min-h-[118px]",
+    imageScale: "scale-[1.1] max-md:scale-100",
     sizes: "(max-width: 760px) 45vw, 22vw",
   },
   carousel: {
@@ -43,6 +43,7 @@ export function ShowcaseProductCard({
   const wished = has(product.id);
   const sizes = product.sizes?.slice(0, 3) ?? [];
   const styles = variantStyles[variant];
+  const compact = variant === "standard";
 
   return (
     <article
@@ -51,9 +52,19 @@ export function ShowcaseProductCard({
         styles.card
       )}
     >
-      <div className="relative z-2 flex items-start justify-between gap-2 px-4 pt-4 pb-1">
+      <div
+        className={cn(
+          "relative z-2 flex items-start justify-between gap-2 px-4 pt-4 pb-1",
+          compact && "max-md:gap-1 max-md:px-2.5 max-md:pt-2.5"
+        )}
+      >
         <div className="min-w-0">
-          <h3 className="truncate text-[15px] font-bold tracking-tight max-md:text-sm">
+          <h3
+            className={cn(
+              "truncate text-[15px] font-bold tracking-tight",
+              compact ? "max-md:text-[12px]" : "max-md:text-sm"
+            )}
+          >
             <Link href={`/products/${product.slug}`}>{product.name}</Link>
           </h3>
           {variant === "carousel" && product.shortDescription ? (
@@ -61,13 +72,18 @@ export function ShowcaseProductCard({
               {product.shortDescription}
             </p>
           ) : null}
-          <p className="mt-0.5 text-sm font-bold text-primary">
+          <p className={cn("mt-0.5 text-sm font-bold text-primary", compact && "max-md:text-[12px]")}>
             {formatPrice(product.displayPrice, product.currency)}
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className={cn("flex shrink-0 items-center gap-1.5", compact && "max-md:gap-1")}>
           {product.badge ? (
-            <span className="rounded-full bg-[#1a232c] px-2 py-1 text-[8px] font-bold uppercase tracking-wide text-white">
+            <span
+              className={cn(
+                "rounded-full bg-[#1a232c] px-2 py-1 text-[8px] font-bold uppercase tracking-wide text-white",
+                compact && "max-md:hidden"
+              )}
+            >
               {product.badge}
             </span>
           ) : null}
@@ -75,6 +91,7 @@ export function ShowcaseProductCard({
             type="button"
             className={cn(
               "grid h-8 w-8 place-items-center rounded-full border-0 bg-white/90 text-[#6d737a] shadow-sm",
+              compact && "max-md:h-7 max-md:w-7",
               wished && "text-primary"
             )}
             aria-label={wished ? "Remove from wishlist" : "Save to wishlist"}
@@ -107,21 +124,32 @@ export function ShowcaseProductCard({
         </div>
       </Link>
 
-      <div className="relative z-2 flex items-end justify-between gap-2 px-4 pb-4 pt-1">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div
+        className={cn(
+          "relative z-2 flex items-end justify-between gap-2 px-4 pb-4 pt-1",
+          compact && "max-md:px-2.5 max-md:pb-2.5"
+        )}
+      >
+        <div className={cn("flex flex-wrap items-center gap-1.5", compact && "max-md:gap-1")}>
           {sizes.map((s) => (
             <span
               key={s}
-              className="grid h-7 min-w-[28px] place-items-center rounded-full border border-[#dfe1df] bg-white px-2 text-[9px] font-semibold text-[#5f656c]"
+              className={cn(
+                "grid h-7 min-w-[28px] place-items-center rounded-full border border-[#dfe1df] bg-white px-2 text-[9px] font-semibold text-[#5f656c]",
+                compact && "max-md:hidden"
+              )}
             >
               {s}
             </span>
           ))}
-          <div className="ml-0.5 flex gap-1">
+          <div className={cn("ml-0.5 flex gap-1", compact && "max-md:ml-0")}>
             {product.colors.slice(0, 4).map((c) => (
               <span
                 key={c.name}
-                className="h-3 w-3 rounded-full border border-black/10"
+                className={cn(
+                  "h-3 w-3 rounded-full border border-black/10",
+                  compact && "max-md:h-2.5 max-md:w-2.5"
+                )}
                 style={{ background: c.hex }}
                 title={c.name}
               />
@@ -130,10 +158,13 @@ export function ShowcaseProductCard({
         </div>
         <Link
           href={`/products/${product.slug}`}
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-white shadow-[var(--shadow-glow)] transition hover:scale-105"
+          className={cn(
+            "grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-white shadow-[var(--shadow-glow)] transition hover:scale-105",
+            compact && "max-md:h-8 max-md:w-8"
+          )}
           aria-label={`View ${product.name}`}
         >
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className={cn("h-4 w-4", compact && "max-md:h-3.5 max-md:w-3.5")} />
         </Link>
       </div>
     </article>

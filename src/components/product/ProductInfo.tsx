@@ -128,7 +128,7 @@ export function ProductInfo({ product }: { product: ProductDetail }) {
       </div>
 
       {product.features.length > 0 ? (
-        <div className="mt-6 grid grid-cols-2 gap-2 max-[480px]:grid-cols-1">
+        <div className="mt-6 grid grid-cols-2 gap-2">
           {product.features.map((f) => (
             <div key={f} className="flex items-center gap-2 text-[11px]">
               <span className="grid h-[27px] w-[27px] place-items-center rounded-full bg-[#f1f5f2] text-[#3f8650]">

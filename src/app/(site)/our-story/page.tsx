@@ -47,11 +47,11 @@ export default async function OurStoryPage() {
       </section>
 
       {values.length > 0 ? (
-        <div className="grid grid-cols-4 gap-0 py-[70px] max-md:grid-cols-2 max-[480px]:grid-cols-1">
+        <div className="grid grid-cols-4 gap-0 py-[70px] max-md:grid-cols-2 max-md:py-10">
           {values.map((v, i) => (
             <div
               key={v.title}
-              className={`px-[30px] py-5 ${i === 0 ? "" : "border-l border-border"} max-md:[&:nth-child(3)]:border-l-0 max-[480px]:border-l-0 max-[480px]:border-t`}
+              className={`px-[30px] py-5 max-md:px-4 ${i === 0 ? "" : "border-l border-border"} max-md:[&:nth-child(3)]:border-l-0 max-md:[&:nth-child(n+3)]:border-t`}
             >
               <span className="text-[10px] text-primary">{v.index}</span>
               <h3 className="my-3 text-[19px] font-bold">{v.title}</h3>

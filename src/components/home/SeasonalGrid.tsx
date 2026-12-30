@@ -25,18 +25,18 @@ export function SeasonalGrid({
         ) : null}
         {subtitle ? <p className="m-0 text-muted-foreground">{subtitle}</p> : null}
       </div>
-      <div className="grid grid-cols-[1.15fr_1fr_1fr] gap-3.5 max-[1100px]:grid-cols-2 max-md:grid-cols-1">
+      <div className="grid grid-cols-[1.15fr_1fr_1fr] gap-3.5 max-[1100px]:grid-cols-2 max-md:gap-2.5">
         {campaigns.map((c, i) => (
           <article
             key={c.id}
             className={cn(
-              "relative flex h-[330px] overflow-hidden rounded-[22px] max-md:h-auto max-md:min-h-0 max-md:flex-col",
+              "relative flex h-[330px] overflow-hidden rounded-[22px] max-md:h-auto max-md:min-h-0 max-md:flex-col max-md:rounded-[18px]",
               i === 0 && "max-[1100px]:col-span-2 max-md:col-span-1"
             )}
           >
             <div
               className={cn(
-                "absolute inset-0 max-md:relative max-md:order-2 max-md:min-h-[168px]",
+                "absolute inset-0 max-md:relative max-md:order-2 max-md:min-h-[110px]",
                 c.theme === "aqua"
                   ? "bg-[linear-gradient(120deg,#1a6b78,#6fa8b0_55%,#d7e8ea)]"
                   : c.theme === "sand"
@@ -45,11 +45,11 @@ export function SeasonalGrid({
               )}
             >
               <div className="absolute inset-0 max-md:static max-md:flex max-md:h-full max-md:items-center max-md:justify-center max-md:p-5">
-                <div className="absolute right-[-2%] bottom-[-6%] h-[82%] w-[56%] max-md:relative max-md:right-0 max-md:bottom-0 max-md:h-[140px] max-md:w-[58%]">
+                <div className="absolute right-[-2%] bottom-[-6%] h-[82%] w-[56%] max-md:relative max-md:right-0 max-md:bottom-0 max-md:h-[96px] max-md:w-[70%]">
                   <CMSImage
                     asset={c.image}
                     className="h-full w-full object-contain drop-shadow-[0_18px_20px_rgba(0,0,0,0.28)]"
-                    sizes="(max-width: 760px) 55vw, 30vw"
+                    sizes="(max-width: 760px) 45vw, 30vw"
                   />
                 </div>
               </div>
@@ -65,15 +65,15 @@ export function SeasonalGrid({
               />
             </div>
 
-            <div className="relative z-2 flex max-w-[56%] flex-col justify-start p-7 text-white max-md:order-1 max-md:max-w-none max-md:bg-[#111a23] max-md:p-5">
+            <div className="relative z-2 flex max-w-[56%] flex-col justify-start p-7 text-white max-md:order-1 max-md:max-w-none max-md:bg-[#111a23] max-md:p-3">
               <span className="text-[9px] tracking-[0.14em] text-white/75">
                 {c.eyebrow || c.title}
               </span>
-              <h3 className="my-3 text-[26px] leading-[1.03] font-bold max-md:text-[22px]">
+              <h3 className="my-3 text-[26px] leading-[1.03] font-bold max-md:my-1.5 max-md:text-[15px]">
                 {c.headline || c.title}
               </h3>
               {c.body ? (
-                <p className="text-[11px] leading-relaxed text-white/78 max-md:text-[12px]">
+                <p className="text-[11px] leading-relaxed text-white/78 max-md:line-clamp-2 max-md:text-[11px]">
                   {c.body}
                 </p>
               ) : null}
